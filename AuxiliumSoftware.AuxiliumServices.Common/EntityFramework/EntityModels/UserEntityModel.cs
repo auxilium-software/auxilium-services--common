@@ -99,6 +99,8 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
         /// </summary>
         public string? DeletionRequestReason { get; set; }
 
+        public DateTime? OnboardingCompletedAtUtc { get; set; }
+
         public Guid? MergedIntoUserId { get; set; }
         public DateTime? MergedAtUtc { get; set; }
         public Guid? MergedByUserId { get; set; }

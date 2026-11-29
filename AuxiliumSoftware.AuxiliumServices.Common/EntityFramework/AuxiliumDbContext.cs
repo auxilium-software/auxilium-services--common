@@ -1116,6 +1116,8 @@ public class AuxiliumDbContext : DbContext
             entity.Property(e => e.DeletionRequested)               .HasColumnName("deletion_requested")                        .HasColumnType("tinyint(1)")                                                    .HasDefaultValue(false)                             .IsRequired();
             entity.Property(e => e.DeletionRequestReason)           .HasColumnName("deletion_request_reason")                   .HasColumnType("text");
 
+            entity.Property(e => e.OnboardingCompletedAtUtc)        .HasColumnName("onboarding_completed_at_utc")               .HasColumnType("datetime");
+
             entity.Property(e => e.MergedIntoUserId)                .HasColumnName("merged_into_user_id")                       .HasColumnType("char(36)");
             entity.Property(e => e.MergedAtUtc)                     .HasColumnName("merged_at_utc")                             .HasColumnType("datetime");
             entity.Property(e => e.MergedByUserId)                  .HasColumnName("merged_by_user_id")                         .HasColumnType("char(36)");

@@ -24,6 +24,21 @@
       "canonicalName": "/additional-property/builtin/referral-source",
       "dataType": "Text",
       "description": "How the person found out about the service, collected at sign-up."
+    },
+    {
+      "canonicalName": "/additional-property/builtin/ethnic-group",
+      "dataType": "Text",
+      "description": "The person's ethnic group, in their own words, collected at sign-up."
+    },
+    {
+      "canonicalName": "/additional-property/builtin/applying-on-behalf-of",
+      "dataType": "Text",
+      "description": "Who the sign-up was made by: the person themselves (MYSELF), or someone managing the case on their behalf (SOMEONE_ELSE_MANAGED), collected at sign-up."
+    },
+    {
+      "canonicalName": "/additional-property/builtin/data-processing-consent",
+      "dataType": "Text",
+      "description": "The data processing consent given at sign-up (CONSENT_GIVEN). The property's creation time records when it was given."
     }
   ],
   "case": []

@@ -1,4 +1,5 @@
 ﻿using AuxiliumSoftware.AuxiliumServices.Common.Configuration;
+using AuxiliumSoftware.AuxiliumServices.Common.DataTransferObjects;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators;
@@ -138,6 +139,87 @@ public class UserDocumentService : IUserDocumentService
         {
             _logger.LogError(ex, "Failed to save property {AdditionalPropertyName} for user {UserId}",
                 additionalPropertyDisplayName, userId);
+            throw;
+        }
+    }
+
+    public async Task<List<Guid>> AddAdditionalPropertiesAsync(
+        UserEntityModel currentUser,
+        Guid userId,
+        IReadOnlyCollection<AdditionalPropertyBatchItemDTO> items,
+        CancellationToken ct = default
+    )
+    {
+        try
+        {
+            var now = DateTime.UtcNow;
+            var addedIds = new List<Guid>();
+
+            var canonicalNames = items
+                .Select(i => i.CanonicalName)
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .Select(n => n!)
+                .Distinct()
+                .ToList();
+            var definitionsByCanonicalName = await _db.UserAdditionalProperty_Definitions
+                .Where(d => d.IsActive && canonicalNames.Contains(d.CanonicalName))
+                .ToDictionaryAsync(d => d.CanonicalName, ct);
+
+            foreach (var item in items)
+            {
+                if (string.IsNullOrWhiteSpace(item.Content))
+                    continue;
+
+                var displayName = string.IsNullOrWhiteSpace(item.DisplayName)
+                    ? item.CanonicalName ?? throw new ArgumentException("A batch item needs a display name or a canonical name")
+                    : item.DisplayName.Trim();
+
+                UserAdditionalPropertyDefinitionEntityModel? definition = null;
+                if (!string.IsNullOrWhiteSpace(item.CanonicalName))
+                    definitionsByCanonicalName.TryGetValue(item.CanonicalName, out definition);
+                definition ??= await _db.ResolveUserAdditionalPropertyDefinitionAsync(displayName, ct);
+
+                var groupId = item.GroupId ?? definition?.DefaultGroupId;
+                await EnsureGroupExistsAsync(groupId);
+
+                var newProperty = new UserAdditionalPropertyEntityModel
+                {
+                    Id = UUIDUtilities.GenerateV5(DatabaseObjectTypeEnum.User_AdditionalProperty),
+                    UserId = userId,
+                    GroupId = groupId,
+                    DefinitionId = definition?.Id,
+                    ContentType = string.IsNullOrWhiteSpace(item.ContentType) ? "text/plain" : item.ContentType,
+                    CreatedByUserId = currentUser.Id,
+                    CreatedAtUtc = now,
+                    DisplayName = displayName,
+                    Content = item.Content.Trim(),
+                };
+
+                _db.UserAdditionalProperties.Add(newProperty);
+                addedIds.Add(newProperty.Id);
+
+                await WriteToAuditLog(currentUser.Id, userId, AuditLogActionTypeEnum.Creation,
+                    UserEntityTypeEnum.User_AdditionalProperty, entityId: newProperty.Id, ct: ct);
+            }
+
+            if (addedIds.Count > 0)
+            {
+                var parent = await _db.Users.FindAsync([userId], ct);
+                if (parent != null)
+                {
+                    parent.LastUpdatedAtUtc = now;
+                    parent.LastUpdatedByUserId = currentUser.Id;
+                }
+            }
+
+            _logger.LogInformation("Staged {Count} additional properties for user {UserId}", addedIds.Count, userId);
+
+            return addedIds;
+        }
+        catch (KeyNotFoundException) { throw; }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to stage additional properties for user {UserId}", userId);
             throw;
         }
     }
