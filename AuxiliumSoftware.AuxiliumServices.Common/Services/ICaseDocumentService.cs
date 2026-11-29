@@ -1,4 +1,5 @@
-﻿using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels;
+﻿using AuxiliumSoftware.AuxiliumServices.Common.DataTransferObjects;
+using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels;
 using AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators;
 
 namespace AuxiliumSoftware.AuxiliumServices.Common.Services
@@ -51,6 +52,12 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Services
             string additionalPropertyDisplayName,
             string additionalPropertyContent,
             string contentType
+        );
+        Task<List<Guid>> AddAdditionalPropertiesAsync(
+            UserEntityModel currentUser,
+            Guid caseId,
+            IReadOnlyCollection<AdditionalPropertyBatchItemDTO> items,
+            CancellationToken ct = default
         );
         Task UpdateAdditionalPropertyAsync(
             Guid caseId,

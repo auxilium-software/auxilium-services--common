@@ -35,6 +35,25 @@
         "How did you hear about us?",
         "Referral Source"
       ]
+    },
+    "/additional-property/builtin/ethnic-group": {
+      "label": "Ethnic Group",
+      "aliases": [
+        "Ethnicity"
+      ]
+    },
+    "/additional-property/builtin/applying-on-behalf-of": {
+      "label": "Applying On Behalf Of",
+      "aliases": [
+        "On Behalf Of",
+        "Who is the case about?"
+      ]
+    },
+    "/additional-property/builtin/data-processing-consent": {
+      "label": "Data Processing Consent",
+      "aliases": [
+        "Consent"
+      ]
     }
   },
   "case": {}
