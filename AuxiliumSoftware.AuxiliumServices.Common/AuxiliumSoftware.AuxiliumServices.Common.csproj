@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     
-    <Version>3.1.0.0-alpha2611292205</Version>
+    <Version>3.1.0.0-alpha2611292255</Version>
     <Company>Auxilium Software</Company>
     <Product>AuxiliumSoftware.AuxiliumServices.Common</Product>
     <Copyright>Copyright © 2026</Copyright>
@@ -25,6 +25,17 @@
     <AssemblyVersion></AssemblyVersion>
     <FileVersion></FileVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\AdditionalPropertyDefinitions\definitions.json" />
+    <None Remove="Resources\AdditionalPropertyDefinitions\Languages\cy-GB.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\AdditionalPropertyDefinitions\Languages\cy-GB.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
 
   <ItemGroup>
     <None Include="..\LICENSE">
@@ -65,17 +76,8 @@
     <PackageReference Include="Cronos" />
   </ItemGroup>
 
-
   <ItemGroup>
-    <None Update="Resources\AdditionalPropertyDefinitions\definitions.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Resources\AdditionalPropertyDefinitions\Languages\cy-GB.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Resources\AdditionalPropertyDefinitions\Languages\en-GB.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <None Remove="Resources\AdditionalPropertyDefinitions\**\*.json" />
+    <EmbeddedResource Include="Resources\AdditionalPropertyDefinitions\**\*.json" WithCulture="false" />
   </ItemGroup>
-
 </Project>
