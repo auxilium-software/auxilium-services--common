@@ -207,6 +207,7 @@ public class AuxiliumDbContext : DbContext
             entity.Property(e => e.LastUpdatedAtUtc)                .HasColumnName("last_updated_at_utc")                       .HasColumnType("datetime");
             entity.Property(e => e.LastUpdatedByUserId)             .HasColumnName("last_updated_by_user_id")                   .HasColumnType("char(36)");
 
+            entity.Property(e => e.CustomReference)                 .HasColumnName("custom_reference")                          .HasColumnType("text");
             entity.Property(e => e.Title)                           .HasColumnName("title")                                     .HasColumnType("text")                                                                                                              .IsRequired();
             entity.Property(e => e.Description)                     .HasColumnName("description")                               .HasColumnType("text")                                                                                                              .IsRequired();
             entity.Property(e => e.Status)                          .HasColumnName("status")                                    .HasColumnType("text")                  .HasConversion(new JsonPropertyNameEnumConverter<CaseStatusEnum>()).HasDefaultValue(CaseStatusEnum.Open).IsRequired();
@@ -1101,6 +1102,13 @@ public class AuxiliumDbContext : DbContext
 
             entity.Property(e => e.LanguagePreference)              .HasColumnName("language_preference")                       .HasColumnType("text")                                                          .HasDefaultValue("en-GB")                           .IsRequired();
             
+            entity.Property(e => e.AddressLine1)                    .HasColumnName("address_line_1")                            .HasColumnType("text");
+            entity.Property(e => e.AddressLine2)                    .HasColumnName("address_line_2")                            .HasColumnType("text");
+            entity.Property(e => e.Town)                            .HasColumnName("town")                                      .HasColumnType("text");
+            entity.Property(e => e.County)                          .HasColumnName("county")                                    .HasColumnType("text");
+            entity.Property(e => e.Postcode)                        .HasColumnName("postcode")                                  .HasColumnType("text");
+            entity.Property(e => e.Country)                         .HasColumnName("country")                                   .HasColumnType("text");
+
             entity.Property(e => e.TotpSecret)                      .HasColumnName("totp_secret")                               .HasColumnType("text");
             entity.Property(e => e.TotpEnabled)                     .HasColumnName("totp_enabled")                              .HasColumnType("tinyint(1)")                                                    .HasDefaultValue(false)                             .IsRequired();
             entity.Property(e => e.TotpEnabledAtUtc)                .HasColumnName("totp_enabled_at_utc")                       .HasColumnType("datetime");

@@ -31,6 +31,41 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
 
 
         /// <summary>
+        /// The first line of the address of the User.
+        /// </summary>
+        [DataMergeResolvable]
+        public required string AddressLine1 { get; set; }
+        /// <summary>
+        /// The second line of the address of the User.
+        /// </summary>
+        [DataMergeResolvable]
+        public required string AddressLine2 { get; set; }
+        /// <summary>
+        /// The town of the address of the User.
+        /// </summary>
+        [DataMergeResolvable]
+        public required string Town { get; set; }
+        /// <summary>
+        /// The county of the address of the User.
+        /// </summary>
+        [DataMergeResolvable]
+        public required string County { get; set; }
+        /// <summary>
+        /// The Postcode of the address of the User.
+        /// </summary>
+        [DataMergeResolvable]
+        public required string Postcode { get; set; }
+        /// <summary>
+        /// The country of the address of the User.
+        /// </summary>
+        [DataMergeResolvable]
+        public required string Country { get; set; }
+
+
+
+
+
+        /// <summary>
         /// Whether the User has confirmed their Email Address.
         /// </summary>
         public required bool HasEmailAddressBeenVerified { get; set; } = false;

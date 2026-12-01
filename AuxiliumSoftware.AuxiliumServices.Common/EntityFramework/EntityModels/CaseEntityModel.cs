@@ -9,6 +9,12 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
     public class CaseEntityModel : MutableEntityModelBase, IConcurrencyStamped
     {
         /// <summary>
+        /// A custom reference for the Case, used for external references to the Case.
+        /// This is not a unique identifier, but can be used as one if desired.
+        /// </summary>
+        [DataMergeResolvableAttribute]
+        public required string CustomReference { get; set; }
+        /// <summary>
         /// The title of the Case.
         /// </summary>
         [DataMergeResolvableAttribute]
