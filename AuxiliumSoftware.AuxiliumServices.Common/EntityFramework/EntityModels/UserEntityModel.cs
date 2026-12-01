@@ -31,6 +31,19 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
 
 
         /// <summary>
+        /// </summary>
+        [DataMergeResolvable]
+        public string? TelephoneNumber { get; set; }
+        /// <summary>
+        /// </summary>
+        [DataMergeResolvable]
+        public string? DateOfBirth { get; set; }
+
+
+
+
+
+        /// <summary>
         /// The first line of the address of the User.
         /// </summary>
         [DataMergeResolvable]
