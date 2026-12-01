@@ -34,32 +34,32 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
         /// The first line of the address of the User.
         /// </summary>
         [DataMergeResolvable]
-        public required string AddressLine1 { get; set; }
+        public string? AddressLine1 { get; set; }
         /// <summary>
         /// The second line of the address of the User.
         /// </summary>
         [DataMergeResolvable]
-        public required string AddressLine2 { get; set; }
+        public string? AddressLine2 { get; set; }
         /// <summary>
         /// The town of the address of the User.
         /// </summary>
         [DataMergeResolvable]
-        public required string Town { get; set; }
+        public string? Town { get; set; }
         /// <summary>
         /// The county of the address of the User.
         /// </summary>
         [DataMergeResolvable]
-        public required string County { get; set; }
+        public string? County { get; set; }
         /// <summary>
         /// The Postcode of the address of the User.
         /// </summary>
         [DataMergeResolvable]
-        public required string Postcode { get; set; }
+        public string? Postcode { get; set; }
         /// <summary>
         /// The country of the address of the User.
         /// </summary>
         [DataMergeResolvable]
-        public required string Country { get; set; }
+        public string? Country { get; set; }
 
 
 

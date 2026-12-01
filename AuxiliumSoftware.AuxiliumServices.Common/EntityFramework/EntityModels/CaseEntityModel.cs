@@ -13,7 +13,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
         /// This is not a unique identifier, but can be used as one if desired.
         /// </summary>
         [DataMergeResolvableAttribute]
-        public required string CustomReference { get; set; }
+        public string? CustomReference { get; set; }
         /// <summary>
         /// The title of the Case.
         /// </summary>
