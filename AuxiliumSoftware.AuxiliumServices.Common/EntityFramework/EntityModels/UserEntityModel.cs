@@ -37,7 +37,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
         /// <summary>
         /// </summary>
         [DataMergeResolvable]
-        public string? DateOfBirth { get; set; }
+        public DateOnly? DateOfBirth { get; set; }
 
 
 
