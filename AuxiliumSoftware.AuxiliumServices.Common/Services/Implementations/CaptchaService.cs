@@ -64,8 +64,11 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Services.Implementations
                 if (!jsonResponse.Success)
                 {
                     _logger.LogWarning(
-                        "reCAPTCHA verification failed. Errors: {Errors}",
-                        string.Join(", ", jsonResponse.ErrorCodes ?? Array.Empty<string>())
+                        "reCAPTCHA verification failed. Errors: {Errors}; hostname: {Hostname}; action: {Action}; client IP sent: {ClientIp}",
+                        string.Join(", ", jsonResponse.ErrorCodes ?? Array.Empty<string>()),
+                        jsonResponse.Hostname,
+                        jsonResponse.Action,
+                        clientIp
                     );
                     return false;
                 }
@@ -73,8 +76,10 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Services.Implementations
                 if (jsonResponse.Score.HasValue && jsonResponse.Score < _configuration.ReCAPTCHA.ScoreThreshold)
                 {
                     _logger.LogWarning(
-                        "reCAPTCHA score too low: {Score}",
-                        jsonResponse.Score
+                        "reCAPTCHA score too low: {Score} (threshold {Threshold}); action: {Action}",
+                        jsonResponse.Score,
+                        _configuration.ReCAPTCHA.ScoreThreshold,
+                        jsonResponse.Action
                     );
                     return false;
                 }
