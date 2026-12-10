@@ -4,29 +4,24 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- HTTP packages-->
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.9" />
-
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
     <!-- Configuration packages -->
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.9" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.9" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.9" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
     <PackageVersion Include="NetEscapades.Configuration.Yaml" Version="3.1.0" />
-
     <!-- DB packages -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.12" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.23" />
     <PackageVersion Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
-    <PackageVersion Include="Dapper" Version="2.1.66" />
-    <PackageVersion Include="MySqlConnector" Version="2.4.0" />
-    
+    <PackageVersion Include="Dapper" Version="2.1.100" />
+    <PackageVersion Include="MySqlConnector" Version="2.6.2" />
     <!-- RabbitMQ -->
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.9" />
-    <PackageVersion Include="RabbitMQ.Client" Version="7.2.1" />
-    
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
     <!-- Security packages -->
-    <PackageVersion Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageVersion Include="BCrypt.Net-Next" Version="4.2.0" />
     <PackageVersion Include="Konscious.Security.Cryptography.Argon2" Version="1.3.1" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.19.0" />
-    
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
     <!-- Utility packages -->
     <PackageVersion Include="Otp.NET" Version="1.4.1" />
     <PackageVersion Include="Cronos" Version="0.13.0" />
