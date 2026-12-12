@@ -173,6 +173,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators
         // Policies -> Password
         // ####################################################################################################
         [JsonPropertyName("Policies.Password.MinimumLength")]
+        [SystemSettingVisibilityAttribute(SystemSettingVisibilityEnum.Public)]
         [SystemSettingExpectedValueTypeAttribute(SystemSettingValueTypeEnum.Int)]
         [SystemSettingDefaultValueAttribute(8)]
         [SystemSettingDescriptionAttribute("The minimum number of characters required for user passwords. Each additional character exponentially increases the time required for brute-force attacks.")]
@@ -180,6 +181,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators
         Policies_Password_MinimumLength,
 
         [JsonPropertyName("Policies.Password.RequireUppercase")]
+        [SystemSettingVisibilityAttribute(SystemSettingVisibilityEnum.Public)]
         [SystemSettingExpectedValueTypeAttribute(SystemSettingValueTypeEnum.Bool)]
         [SystemSettingDefaultValueAttribute(true)]
         [SystemSettingDescriptionAttribute("When enabled, passwords must contain at least one uppercase letter (A-Z). This increases the character set attackers must consider when guessing passwords.")]
@@ -187,6 +189,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators
         Policies_Password_RequireUppercase,
 
         [JsonPropertyName("Policies.Password.RequireLowercase")]
+        [SystemSettingVisibilityAttribute(SystemSettingVisibilityEnum.Public)]
         [SystemSettingExpectedValueTypeAttribute(SystemSettingValueTypeEnum.Bool)]
         [SystemSettingDefaultValueAttribute(true)]
         [SystemSettingDescriptionAttribute("When enabled, passwords must contain at least one lowercase letter (a-z). Most passwords naturally contain lowercase letters.")]
@@ -194,6 +197,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators
         Policies_Password_RequireLowercase,
 
         [JsonPropertyName("Policies.Password.RequireNumeric")]
+        [SystemSettingVisibilityAttribute(SystemSettingVisibilityEnum.Public)]
         [SystemSettingExpectedValueTypeAttribute(SystemSettingValueTypeEnum.Bool)]
         [SystemSettingDefaultValueAttribute(true)]
         [SystemSettingDescriptionAttribute("When enabled, passwords must contain at least one numeric digit (0-9). This expands the character set beyond just letters.")]
@@ -201,6 +205,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators
         Policies_Password_RequireNumeric,
 
         [JsonPropertyName("Policies.Password.RequireSpecialCharacter")]
+        [SystemSettingVisibilityAttribute(SystemSettingVisibilityEnum.Public)]
         [SystemSettingExpectedValueTypeAttribute(SystemSettingValueTypeEnum.Bool)]
         [SystemSettingDefaultValueAttribute(true)]
         [SystemSettingDescriptionAttribute("When enabled, passwords must contain at least one special character such as !@#$%^&*. This significantly expands the character set.")]
