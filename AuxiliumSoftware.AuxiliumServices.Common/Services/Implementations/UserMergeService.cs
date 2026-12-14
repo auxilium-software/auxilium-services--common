@@ -81,6 +81,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Services.Implementations
             EntityMergeReference.Preserve(db => db.Cases,                                     e => e.MergedByUserId),
             EntityMergeReference.Preserve(db => db.Log_CaseModificationEvents,                e => e.CreatedByUserId),
             EntityMergeReference.Preserve(db => db.Log_CaseMergeEvents,                       e => e.CreatedByUserId),
+            EntityMergeReference.Preserve(db => db.Log_CaseDeletionEvents,                    e => e.CreatedByUserId),
             EntityMergeReference.Preserve(db => db.Log_UserMergeEvents,                       e => e.CreatedByUserId),
             EntityMergeReference.Preserve(db => db.Log_UserMergeEvents,                       e => e.SurvivorUserId),
             EntityMergeReference.Preserve(db => db.Log_UserMergeEvents,                       e => e.TombstoneUserId),

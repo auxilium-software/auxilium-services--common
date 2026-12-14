@@ -41,6 +41,7 @@ public class AuxiliumDbContext : DbContext
     public DbSet<LogCaseMessageReadByEventEntityModel> Log_CaseMessageReadBys { get; set; }
     public DbSet<LogCaseModificationEventEntityModel> Log_CaseModificationEvents { get; set; }
     public DbSet<LogCaseMergeEventEntityModel> Log_CaseMergeEvents { get; set; }
+    public DbSet<LogCaseDeletionEventEntityModel> Log_CaseDeletionEvents { get; set; }
     public DbSet<LogCaseMergeEventRowChangeEntityModel> Log_CaseMergeEventRowChanges { get; set; }
     public DbSet<LogUserMergeEventEntityModel> Log_UserMergeEvents { get; set; }
     public DbSet<LogUserMergeEventRowChangeEntityModel> Log_UserMergeEventRowChanges { get; set; }
@@ -739,6 +740,36 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.CaseMergeEvent)                    .WithMany(m => m.RowChanges)                                .HasForeignKey(e => e.CaseMergeEventId)         .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(e => new { e.EntityName, e.RowId });
+        });
+
+        // log__case_deletion_events
+        modelBuilder.Entity<LogCaseDeletionEventEntityModel>(entity =>
+        {
+            entity.ToTable("log__case_deletion_events");
+            entity.HasKey(e => e.Id);
+            
+            entity.Property(e => e.Id)                              .HasColumnName("id")                                        .HasColumnType("char(36)")                                                                                                          .IsRequired();
+            entity.Property(e => e.CreatedAtUtc)                    .HasColumnName("created_at_utc")                            .HasColumnType("datetime")                                                      .HasDefaultValueSql("UTC_TIMESTAMP()")              .IsRequired();
+            
+            entity.Property(e => e.CreatedByUserId)                 .HasColumnName("created_by_user_id")                        .HasColumnType("char(36)")                                                                                                          .IsRequired();
+            
+            entity.Property(e => e.DeletedCaseId)                   .HasColumnName("deleted_case_id")                           .HasColumnType("char(36)")                                                                                                          .IsRequired();
+            
+            entity.Property(e => e.Justification)                   .HasColumnName("justification")                             .HasColumnType("text")                                                                                                              .IsRequired();
+            
+            entity.Property(e => e.MergedCasesDeleted)              .HasColumnName("merged_cases_deleted")                      .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.FilesDeleted)                    .HasColumnName("files_deleted")                             .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.MessagesDeleted)                 .HasColumnName("messages_deleted")                          .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.TodosDeleted)                    .HasColumnName("todos_deleted")                             .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.TimelineEntriesDeleted)          .HasColumnName("timeline_entries_deleted")                  .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.AdditionalPropertiesDeleted)     .HasColumnName("additional_properties_deleted")             .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.ClientsUnassigned)               .HasColumnName("clients_unassigned")                        .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.WorkersUnassigned)               .HasColumnName("workers_unassigned")                        .HasColumnType("int")                                                                                                               .IsRequired();
+            entity.Property(e => e.CalendarEventsUnlinked)          .HasColumnName("calendar_events_unlinked")                  .HasColumnType("int")                                                                                                               .IsRequired();
+            
+            entity.HasOne(e => e.CreatedByUser)                     .WithMany()                                                 .HasForeignKey(e => e.CreatedByUserId)          .OnDelete(DeleteBehavior.Restrict);
+            
+            entity.HasIndex(e => e.DeletedCaseId);
         });
 
         // log__user_merge_events

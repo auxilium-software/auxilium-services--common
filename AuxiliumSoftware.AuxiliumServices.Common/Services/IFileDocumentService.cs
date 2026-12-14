@@ -14,6 +14,7 @@ public interface IFileDocumentService
         Guid caseId,
         string? description = null);
     Task DeleteCaseFileAsync(Guid fileId);
+    bool DeleteStoredCaseFileContent(Guid fileId);
     Task<bool> CheckCaseFileAccessAsync(Guid fileId, UserEntityModel currentUser);
 
 

@@ -74,6 +74,9 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Enumerators
         [JsonPropertyName("Log.CaseMerge.EventEntry")]
         Log_CaseMerge_EventEntry,
 
+        [JsonPropertyName("Log.CaseDeletion.EventEntry")]
+        Log_CaseDeletion_EventEntry,
+
         [JsonPropertyName("Log.UserMerge.RowChange.EventEntry")]
         Log_UserMerge_RowChange_EventEntry,
         [JsonPropertyName("Log.UserMerge.EventEntry")]

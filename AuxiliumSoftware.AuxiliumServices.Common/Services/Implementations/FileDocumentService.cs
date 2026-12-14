@@ -145,12 +145,7 @@ public class FileDocumentService : IFileDocumentService
             await _db.SaveChangesAsync();
 
             // delete the actual file
-            var filePath = Path.Combine(_lfsBasePath, $"{fileId}.bin");
-            if (File.Exists(filePath))
-            {
-                File.Delete(filePath);
-                _logger.LogInformation("Deleted file from LFS: {FilePath}", filePath);
-            }
+            DeleteStoredCaseFileContent(fileId);
 
             _logger.LogInformation("Deleted case file {FileId}", fileId);
         }
@@ -158,6 +153,25 @@ public class FileDocumentService : IFileDocumentService
         {
             _logger.LogError(ex, "Failed to delete case file {FileId}", fileId);
             throw;
+        }
+    }
+
+    public bool DeleteStoredCaseFileContent(Guid fileId)
+    {
+        var filePath = Path.Combine(_lfsBasePath, $"{fileId}.bin");
+        try
+        {
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+                _logger.LogInformation("Deleted file from LFS: {FilePath}", filePath);
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to delete file from LFS: {FilePath}", filePath);
+            return false;
         }
     }
     #endregion
