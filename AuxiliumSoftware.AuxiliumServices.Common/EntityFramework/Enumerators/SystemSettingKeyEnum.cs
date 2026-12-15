@@ -587,6 +587,17 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.Enumerators
 
 
 
+        [JsonPropertyName("Policies.DataRetention.CaseDeletionGracePeriodInDays")]
+        [SystemSettingExpectedValueTypeAttribute(SystemSettingValueTypeEnum.Int)]
+        [SystemSettingDefaultValueAttribute(7)]
+        [SystemSettingDescriptionAttribute("How many days a deleted case is kept, hidden from everyone, before the task runner permanently deletes it. An administrator can restore the case during this time. Administrators can still choose to delete a case immediately.")]
+        [SystemSettingRecommendationAttribute("Keep this short: until it is permanently deleted, the case's personal data is still being stored. Record the period in your organisation's retention policy, and don't restore deleted cases from backups.")]
+        Policies_DataRetention_CaseDeletionGracePeriodInDays,
+
+
+
+
+
 
 
 

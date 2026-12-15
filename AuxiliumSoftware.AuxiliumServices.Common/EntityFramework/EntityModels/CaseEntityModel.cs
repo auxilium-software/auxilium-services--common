@@ -46,6 +46,10 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
         public DateTime? MergedAtUtc { get; set; }
         public Guid? MergedByUserId { get; set; }
 
+        public DateTime? DeletionRequestedAtUtc { get; set; }
+        public Guid? DeletionRequestedByUserId { get; set; }
+        public DateTime? DeletionScheduledForUtc { get; set; }
+
         public Guid ConcurrencyStamp { get; set; }
 
 
@@ -86,6 +90,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.EntityFramework.EntityModels
         public ICollection<LogCaseModificationEventEntityModel>? EventLog { get; set; }
         public CaseEntityModel? MergedIntoCase { get; set; }
         public UserEntityModel? MergedByUser { get; set; }
+        public UserEntityModel? DeletionRequestedByUser { get; set; }
         public ICollection<LogCaseMergeEventEntityModel>? MergeEventsAsSurvivor { get; set; }
         public ICollection<LogCaseMergeEventEntityModel>? MergeEventsAsMerged { get; set; }
     }

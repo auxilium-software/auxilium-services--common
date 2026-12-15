@@ -68,6 +68,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
             [DatabaseObjectTypeEnum.Log_CaseMessageReadBy_EventEntry]                  = "Auxilium.3.DatabaseObject.MariaDb.Log.CaseMessageReadBy.EventEntry",
             [DatabaseObjectTypeEnum.Log_CaseMerge_EventEntry]                          = "Auxilium.3.DatabaseObject.MariaDb.Log.CaseMerge.EventEntry",
             [DatabaseObjectTypeEnum.Log_CaseMerge_RowChange_EventEntry]                = "Auxilium.3.DatabaseObject.MariaDb.Log.CaseMerge.RowChange.EventEntry",
+            [DatabaseObjectTypeEnum.Log_CaseDeletion_EventEntry]                       = "Auxilium.3.DatabaseObject.MariaDb.Log.CaseDeletion.EventEntry",
             [DatabaseObjectTypeEnum.Log_UserMerge_EventEntry]                          = "Auxilium.3.DatabaseObject.MariaDb.Log.UserMerge.EventEntry",
             [DatabaseObjectTypeEnum.Log_UserMerge_RowChange_EventEntry]                = "Auxilium.3.DatabaseObject.MariaDb.Log.UserMerge.RowChange.EventEntry",
 

@@ -41,6 +41,7 @@ public class AuxiliumDbContext : DbContext
     public DbSet<LogCaseMessageReadByEventEntityModel> Log_CaseMessageReadBys { get; set; }
     public DbSet<LogCaseModificationEventEntityModel> Log_CaseModificationEvents { get; set; }
     public DbSet<LogCaseMergeEventEntityModel> Log_CaseMergeEvents { get; set; }
+    public DbSet<LogCaseDeletionEventEntityModel> Log_CaseDeletionEvents { get; set; }
     public DbSet<LogCaseMergeEventRowChangeEntityModel> Log_CaseMergeEventRowChanges { get; set; }
     public DbSet<LogUserMergeEventEntityModel> Log_UserMergeEvents { get; set; }
     public DbSet<LogUserMergeEventRowChangeEntityModel> Log_UserMergeEventRowChanges { get; set; }
@@ -153,6 +154,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.LastUpdatedByUser)                 .WithMany()                                                 .HasForeignKey(e => e.LastUpdatedByUserId)      .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.Category)                          .WithMany()                                                 .HasForeignKey(e => e.CategoryValueId)          .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.Case)                              .WithMany()                                                 .HasForeignKey(e => e.CaseId)                   .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasQueryFilter(e => e.CaseId == null || e.Case!.DeletionRequestedAtUtc == null);
         });
 
 
@@ -188,6 +191,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.InvitedByUser)                     .WithMany()                                                 .HasForeignKey(e => e.InvitedByUserId)          .OnDelete(DeleteBehavior.SetNull);
 
             entity.HasIndex(e => new { e.CalendarEventId, e.InvitedUserId }).IsUnique();
+
+            entity.HasQueryFilter(e => e.CalendarEvent!.CaseId == null || e.CalendarEvent.Case!.DeletionRequestedAtUtc == null);
         });
 
 
@@ -217,6 +222,10 @@ public class AuxiliumDbContext : DbContext
             entity.Property(e => e.MergedAtUtc)                     .HasColumnName("merged_at_utc")                             .HasColumnType("datetime");
             entity.Property(e => e.MergedByUserId)                  .HasColumnName("merged_by_user_id")                         .HasColumnType("char(36)");
 
+            entity.Property(e => e.DeletionRequestedAtUtc)          .HasColumnName("deletion_requested_at_utc")                 .HasColumnType("datetime");
+            entity.Property(e => e.DeletionRequestedByUserId)       .HasColumnName("deletion_requested_by_user_id")             .HasColumnType("char(36)");
+            entity.Property(e => e.DeletionScheduledForUtc)         .HasColumnName("deletion_scheduled_for_utc")                .HasColumnType("datetime");
+
             entity.Property(e => e.ConcurrencyStamp)                .HasColumnName("concurrency_stamp")                         .HasColumnType("char(36)")              .IsConcurrencyToken()                                                                       .IsRequired();
 
 
@@ -226,7 +235,12 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.MergedIntoCase)                    .WithMany()                                                 .HasForeignKey(e => e.MergedIntoCaseId)         .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(e => e.MergedByUser)                      .WithMany()                                                 .HasForeignKey(e => e.MergedByUserId)           .OnDelete(DeleteBehavior.SetNull);
 
+            entity.HasOne(e => e.DeletionRequestedByUser)           .WithMany()                                                 .HasForeignKey(e => e.DeletionRequestedByUserId).OnDelete(DeleteBehavior.SetNull);
+
             entity.HasIndex(e => e.MergedIntoCaseId);
+            entity.HasIndex(e => e.DeletionScheduledForUtc);
+
+            entity.HasQueryFilter(e => e.DeletionRequestedAtUtc == null);
         });
 
         // case__additional_properties
@@ -256,6 +270,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.Definition)                        .WithMany(d => d.Properties)                                .HasForeignKey(e => e.DefinitionId)             .OnDelete(DeleteBehavior.SetNull);
 
             entity.HasIndex(e => e.DefinitionId);
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // case__additional_property_groups
@@ -402,6 +418,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.User)                              .WithMany(u => u.ClientOnCases)                             .HasForeignKey(e => e.UserId)                   .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasIndex(e => new { e.CaseId, e.UserId })        .IsUnique();
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // case__files
@@ -428,6 +446,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.CreatedByUser)                     .WithMany()                                                 .HasForeignKey(e => e.CreatedByUserId)          .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.LastUpdatedByUser)                 .WithMany()                                                 .HasForeignKey(e => e.LastUpdatedByUserId)      .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.Case)                              .WithMany(c => c.Files)                                     .HasForeignKey(e => e.CaseId)                   .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // case__messages
@@ -453,6 +473,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.LastUpdatedByUser)                 .WithMany()                                                 .HasForeignKey(e => e.LastUpdatedByUserId)      .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.Case)                              .WithMany(c => c.Messages)                                  .HasForeignKey(e => e.CaseId)                   .OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(e => e.Sender)                            .WithMany(u => u.SentMessages)                              .HasForeignKey(e => e.SenderUserId)             .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // case__timeline
@@ -477,6 +499,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.CreatedByUser)                     .WithMany()                                                 .HasForeignKey(e => e.CreatedByUserId)          .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.LastUpdatedByUser)                 .WithMany()                                                 .HasForeignKey(e => e.LastUpdatedByUserId)      .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.Case)                              .WithMany(c => c.TimelineEntries)                           .HasForeignKey(e => e.CaseId)                   .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // case__todos
@@ -509,6 +533,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.Case)                              .WithMany(c => c.Todos)                                     .HasForeignKey(e => e.CaseId)                   .OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(e => e.AssignedToUser)                    .WithMany(u => u.AssignedTodos)                             .HasForeignKey(e => e.AssignedToUserId)         .OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(e => e.CompletedByUser)                   .WithMany(u => u.CompletedTodos)                            .HasForeignKey(e => e.CompletedByUserId)        .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // case__workers
@@ -534,6 +560,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.User)                              .WithMany(u => u.WorkerOnCases)                             .HasForeignKey(e => e.UserId)                   .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasIndex(e => new { e.CaseId, e.UserId })        .IsUnique();
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // enumerator__enumerators
@@ -666,6 +694,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.Message)                           .WithMany(m => m.ReadBy)                                    .HasForeignKey(e => e.MessageId)                .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(e => new { e.MessageId, e.CreatedByUserId }).IsUnique();
+
+            entity.HasQueryFilter(e => e.Message!.Case!.DeletionRequestedAtUtc == null);
         });
 
         // log__case_modification_events
@@ -692,6 +722,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.Case)                              .WithMany(c => c.EventLog)                                  .HasForeignKey(e => e.CaseId)                   .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(e => new { e.CaseId, e.CreatedAtUtc });
+
+            entity.HasQueryFilter(e => e.Case!.DeletionRequestedAtUtc == null);
         });
 
         // log__case_merge_events
@@ -717,6 +749,8 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.CreatedByUser)                     .WithMany()                                                 .HasForeignKey(e => e.CreatedByUserId)          .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(e => e.SurvivorCase)                      .WithMany(c => c.MergeEventsAsSurvivor)                     .HasForeignKey(e => e.SurvivorCaseId)           .OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(e => e.TombstoneCase)                     .WithMany(c => c.MergeEventsAsMerged)                       .HasForeignKey(e => e.TombstoneCaseId)          .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasQueryFilter(e => e.SurvivorCase!.DeletionRequestedAtUtc == null);
         });
 
         // log__case_merge_event_row_changes
@@ -739,6 +773,40 @@ public class AuxiliumDbContext : DbContext
             entity.HasOne(e => e.CaseMergeEvent)                    .WithMany(m => m.RowChanges)                                .HasForeignKey(e => e.CaseMergeEventId)         .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasIndex(e => new { e.EntityName, e.RowId });
+
+            entity.HasQueryFilter(e => e.CaseMergeEvent!.SurvivorCase!.DeletionRequestedAtUtc == null);
+        });
+
+        // log__case_deletion_events
+        modelBuilder.Entity<LogCaseDeletionEventEntityModel>(entity =>
+        {
+            entity.ToTable("log__case_deletion_events");
+            entity.HasKey(e => e.Id);
+            
+            entity.Property(e => e.Id)                              .HasColumnName("id")                                        .HasColumnType("char(36)")                                                                                                          .IsRequired();
+            entity.Property(e => e.CreatedAtUtc)                    .HasColumnName("created_at_utc")                            .HasColumnType("datetime")                                                      .HasDefaultValueSql("UTC_TIMESTAMP()")              .IsRequired();
+            
+            entity.Property(e => e.CreatedByUserId)                 .HasColumnName("created_by_user_id")                        .HasColumnType("char(36)");
+            
+            entity.Property(e => e.CaseId)                          .HasColumnName("case_id")                                   .HasColumnType("char(36)")                                                                                                          .IsRequired();
+            entity.Property(e => e.EventType)                       .HasColumnName("event_type")                                .HasColumnType("text")                  .HasConversion(new JsonPropertyNameEnumConverter<CaseDeletionEventTypeEnum>()).IsRequired();
+            
+            entity.Property(e => e.Justification)                   .HasColumnName("justification")                             .HasColumnType("text");
+            entity.Property(e => e.ScheduledForUtc)                 .HasColumnName("scheduled_for_utc")                         .HasColumnType("datetime");
+            
+            entity.Property(e => e.MergedCasesDeleted)              .HasColumnName("merged_cases_deleted")                      .HasColumnType("int");
+            entity.Property(e => e.FilesDeleted)                    .HasColumnName("files_deleted")                             .HasColumnType("int");
+            entity.Property(e => e.MessagesDeleted)                 .HasColumnName("messages_deleted")                          .HasColumnType("int");
+            entity.Property(e => e.TodosDeleted)                    .HasColumnName("todos_deleted")                             .HasColumnType("int");
+            entity.Property(e => e.TimelineEntriesDeleted)          .HasColumnName("timeline_entries_deleted")                  .HasColumnType("int");
+            entity.Property(e => e.AdditionalPropertiesDeleted)     .HasColumnName("additional_properties_deleted")             .HasColumnType("int");
+            entity.Property(e => e.ClientsUnassigned)               .HasColumnName("clients_unassigned")                        .HasColumnType("int");
+            entity.Property(e => e.WorkersUnassigned)               .HasColumnName("workers_unassigned")                        .HasColumnType("int");
+            entity.Property(e => e.CalendarEventsDeleted)           .HasColumnName("calendar_events_deleted")                   .HasColumnType("int");
+            
+            entity.HasOne(e => e.CreatedByUser)                     .WithMany()                                                 .HasForeignKey(e => e.CreatedByUserId)          .OnDelete(DeleteBehavior.Restrict);
+            
+            entity.HasIndex(e => e.CaseId);
         });
 
         // log__user_merge_events
