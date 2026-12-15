@@ -50,9 +50,11 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
 
 
 
+        private IQueryable<TEntity> Rows(AuxiliumDbContext db) => _set(db).IgnoreQueryFilters();
+
         public async Task<DataMergeReferenceCounts> CountAsync(AuxiliumDbContext db, Guid duplicateId, Guid survivorId, CancellationToken ct = default)
         {
-            long total = await _set(db).Where(References(duplicateId)).LongCountAsync(ct);
+            long total = await Rows(db).Where(References(duplicateId)).LongCountAsync(ct);
 
             long colliding = _collidesOnProperty is null || total == 0
                 ? 0
@@ -79,19 +81,19 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
             {
                 case DataMergeBehaviourEnum.Preserve:
                     {
-                        var kept = await _set(db).Where(References(duplicateId)).LongCountAsync(ct);
+                        var kept = await Rows(db).Where(References(duplicateId)).LongCountAsync(ct);
                         return change with { KeptOnDuplicate = kept };
                     }
 
                 case DataMergeBehaviourEnum.Discard:
                     {
-                        List<Guid>? ids = await _set(db)
+                        List<Guid>? ids = await Rows(db)
                             .Where(References(duplicateId))
                             .Select(e => e.Id)
                             .ToListAsync(ct);
                         change.DiscardedRows.AddRange(ids.Select(id => new DataMergeDiscardedRow(id, SnapshotJson: null)));
 
-                        int deleted = await _set(db).Where(References(duplicateId)).ExecuteDeleteAsync(ct);
+                        int deleted = await Rows(db).Where(References(duplicateId)).ExecuteDeleteAsync(ct);
                         return change with {
                             RowsAffected = deleted,
                         };
@@ -109,7 +111,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
                             {
                                 List<Guid>? collidingIds = colliding.Select(e => e.Id).ToList();
 
-                                await _set(db)
+                                await Rows(db)
                                     .Where(e => collidingIds.Contains(e.Id))
                                     .ExecuteDeleteAsync(ct);
 
@@ -125,12 +127,12 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
                             }
                         }
 
-                        change.MovedRowIds.AddRange(await _set(db)
+                        change.MovedRowIds.AddRange(await Rows(db)
                             .Where(References(duplicateId))
                             .Select(e => e.Id)
                             .ToListAsync(ct));
 
-                        int moved = await _set(db)
+                        int moved = await Rows(db)
                             .Where(References(duplicateId))
                             .ExecuteUpdateAsync(SetReferenceTo(survivorId), ct);
 
@@ -168,7 +170,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
         private IQueryable<TEntity> Colliding(AuxiliumDbContext db, Guid duplicateId, Guid survivorId)
         {
             (ParameterExpression innerEntity, MemberExpression innerValue) = Access(_collidesOnProperty!);
-            var survivorValues = _set(db)
+            var survivorValues = Rows(db)
                 .Where(References(survivorId))
                 .Select(Expression.Lambda<Func<TEntity, Guid>>(innerValue, innerEntity));
 
@@ -186,7 +188,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Utilities
                 outerEntity
             );
 
-            return _set(db).Where(References(duplicateId)).Where(alreadyOnSurvivor);
+            return Rows(db).Where(References(duplicateId)).Where(alreadyOnSurvivor);
         }
 
         private Expression<Func<SetPropertyCalls<TEntity>, SetPropertyCalls<TEntity>>> SetReferenceTo(Guid id)

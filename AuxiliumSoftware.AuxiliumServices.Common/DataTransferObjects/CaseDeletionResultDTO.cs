@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace AuxiliumSoftware.AuxiliumServices.Common.DataTransferObjects
 {
@@ -34,8 +34,8 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.DataTransferObjects
         [JsonPropertyName("workersUnassigned")]
         public required int WorkersUnassigned { get; init; }
 
-        [JsonPropertyName("calendarEventsUnlinked")]
-        public required int CalendarEventsUnlinked { get; init; }
+        [JsonPropertyName("calendarEventsDeleted")]
+        public required int CalendarEventsDeleted { get; init; }
 
         [JsonPropertyName("fileContentsNotRemoved")]
         public required int FileContentsNotRemoved { get; init; }

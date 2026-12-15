@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace AuxiliumSoftware.AuxiliumServices.Common.Enumerators
 {
@@ -10,5 +10,8 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Enumerators
 
         [JsonPropertyName("Invalid")]
         Invalid,
+
+        [JsonPropertyName("Conflict")]
+        Conflict,
     }
 }

@@ -1,4 +1,4 @@
-using AuxiliumSoftware.AuxiliumServices.Common.Enumerators;
+﻿using AuxiliumSoftware.AuxiliumServices.Common.Enumerators;
 
 namespace AuxiliumSoftware.AuxiliumServices.Common.Exceptions
 {

@@ -33,6 +33,7 @@ namespace AuxiliumSoftware.AuxiliumServices.Common.Services.Implementations
             EntityMergeReference.Repoint(db => db.CalendarEventInvites,                       e => e.InvitedByUserId),
             EntityMergeReference.Repoint(db => db.Cases,                                      e => e.CreatedByUserId),
             EntityMergeReference.Repoint(db => db.Cases,                                      e => e.LastUpdatedByUserId),
+            EntityMergeReference.Repoint(db => db.Cases,                                      e => e.DeletionRequestedByUserId),
             EntityMergeReference.Repoint(db => db.CaseAdditionalProperties,                   e => e.CreatedByUserId),
             EntityMergeReference.Repoint(db => db.CaseAdditionalProperties,                   e => e.LastUpdatedByUserId),
             EntityMergeReference.Repoint(db => db.CaseClients,                                e => e.CreatedByUserId),

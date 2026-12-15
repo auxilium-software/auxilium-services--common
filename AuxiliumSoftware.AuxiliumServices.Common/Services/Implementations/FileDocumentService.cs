@@ -331,6 +331,50 @@ public class FileDocumentService : IFileDocumentService
         }
     }
 
+    public async Task<int> SweepOrphanedFileContentsAsync(TimeSpan minimumAge, CancellationToken ct = default)
+    {
+        if (!Directory.Exists(_lfsBasePath))
+        {
+            _logger.LogWarning("AuxLFS directory {LfsBasePath} doesn't exist; nothing to sweep", _lfsBasePath);
+            return 0;
+        }
+
+        HashSet<Guid> referenced = [
+            .. await _db.CaseFiles.IgnoreQueryFilters().Select(f => f.Id).ToListAsync(ct),
+            .. await _db.UserFiles.IgnoreQueryFilters().Select(f => f.Id).ToListAsync(ct),
+        ];
+
+        DateTime cutoffUtc = DateTime.UtcNow - minimumAge;
+        int removed = 0;
+
+        foreach (string filePath in Directory.EnumerateFiles(_lfsBasePath, "*.bin"))
+        {
+            ct.ThrowIfCancellationRequested();
+
+            if (!Guid.TryParse(Path.GetFileNameWithoutExtension(filePath), out Guid fileId) || referenced.Contains(fileId))
+            {
+                continue;
+            }
+            if (File.GetLastWriteTimeUtc(filePath) > cutoffUtc)
+            {
+                continue;
+            }
+
+            try
+            {
+                File.Delete(filePath);
+                removed++;
+                _logger.LogWarning("Removed orphaned file contents from LFS: {FilePath}", filePath);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to remove orphaned file contents from LFS: {FilePath}", filePath);
+            }
+        }
+
+        return removed;
+    }
+
     public async Task<bool> CheckCaseFileAccessAsync(Guid fileId, UserEntityModel currentUser)
     {
         try
